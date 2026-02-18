@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  mcp-operations-manager:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mcp-operations-manager
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+      # Optional: Set default SCOM server configuration
+      # - SCOM_BASE_URL=http://your-scom-server/OperationsManager
+      # - SCOM_USERNAME=domain\username
+      # - SCOM_PASSWORD=your_password
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    networks:
+      - mcp-network
+    # Resources limits (adjust based on your needs)
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  mcp-network:
+    driver: bridge
